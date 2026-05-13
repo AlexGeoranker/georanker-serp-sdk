@@ -25,7 +25,7 @@ composer require georanker/serp-sdk
 Clone or download the repository and include the autoloader:
 
 ```php
-require_once '/path/to/georanker-php-sdk/autoload.php';
+require_once '/path/to/georanker-serp-sdk/autoload.php';
 ```
 
 ---
