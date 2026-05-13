@@ -221,18 +221,73 @@ var_dump($serp->data->ai);
 
 ## Search Engines
 
-| Value | Engine |
-|---|---|
-| `google` | Google Web Search |
-| `googlelocal` | Google Maps |
-| `googleimages` | Google Images |
-| `google-aimode` | Google AI Mode |
-| `bing` | Bing |
-| `yahoo` | Yahoo |
-| `youtube` | YouTube |
-| `naver` | Naver |
-| `baidu` | Baidu |
-| `sogou` | Sogou |
+| Value | Engine | Result location |
+|---|---|---|
+| `google` | Google Web Search | `data->organic`, `data->maps`, `data->paa`, etc. |
+| `googlelocal` | Google Maps | `data->maps` |
+| `googleimages` | Google Images | `data->organic` |
+| `google-aimode` | Google AI Mode | `data->ai` |
+| `bing` | Bing | `data->organic` |
+| `yahoo` | Yahoo | `data->organic` |
+| `youtube` | YouTube | `data->organic` |
+| `naver` | Naver | `data->organic` |
+| `baidu` | Baidu | `data->organic` |
+| `sogou` | Sogou | `data->organic` |
+| `universal` | Raw crawl data for any URL | `data->raw` (array) |
+| `chatgpt` | ChatGPT | `data->ai` (array) |
+| `perplexity` | Perplexity | `data->ai` (array) |
+
+---
+
+## Special Engines
+
+### Universal — crawl any URL
+
+Pass the target URL as the `keyword`. The full raw HTML of the page is returned in `$serp->data->raw`.
+
+```php
+$serp = $client->addSerp(new SerpRequest(
+    keyword:      'https://www.georanker.com',
+    searchEngine: 'universal',
+    priority:     'INSTANT',
+    region:       'US',
+    asynchronous: false,
+));
+
+$raw = $serp->data->raw; // array of raw crawl data
+```
+
+### ChatGPT
+
+Pass your prompt as the `keyword`. The AI answer is returned in `$serp->data->ai`.
+
+```php
+$serp = $client->addSerp(new SerpRequest(
+    keyword:      'What is GeoRanker?',
+    searchEngine: 'chatgpt',
+    priority:     'INSTANT',
+    region:       'US',
+    asynchronous: false,
+));
+
+var_dump($serp->data->ai);
+```
+
+### Perplexity
+
+Same pattern as ChatGPT — prompt goes in `keyword`, answer comes back in `$serp->data->ai`.
+
+```php
+$serp = $client->addSerp(new SerpRequest(
+    keyword:      'What is GeoRanker?',
+    searchEngine: 'perplexity',
+    priority:     'INSTANT',
+    region:       'US',
+    asynchronous: false,
+));
+
+var_dump($serp->data->ai);
+```
 
 ---
 
